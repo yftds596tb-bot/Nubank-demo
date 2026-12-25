@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#820ad1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Nubank Demo">
+<title>Nubank Demo — Simulação</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--purple:#820ad1;--bg:#f4f1f7;--ink:#24202a;--muted:#77717e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:var(--purple);color:white;padding:calc(18px + env(safe-area-inset-top)) 20px 26px;border-radius:0 0 24px 24px}
+.top{display:flex;justify-content:space-between;align-items:center}.brand{font-size:21px;font-weight:750}.eye{border:0;background:#ffffff25;color:white;border-radius:50%;width:42px;height:42px;font-size:19px}
+.balance{margin-top:28px}.small{font-size:13px;opacity:.8}.amount{font-size:34px;font-weight:750;margin:8px 0}.container{padding:16px;max-width:620px;margin:auto}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 16px}.action{border:0;background:white;border-radius:16px;padding:15px 5px;font-size:12px;color:var(--ink);font-weight:600}.action span{display:block;font-size:23px;color:var(--purple);margin-bottom:8px}
+.card{background:white;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 2px 12px #2b12300a}.card h2{font-size:17px;margin:0 0 16px}.split{display:flex;justify-content:space-between;gap:12px}.muted{color:var(--muted);font-size:13px}.value{font-weight:700;font-size:18px;margin-top:6px}.line{border:0;border-top:1px solid #eee;margin:16px 0}
+.row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #f0edf2}.row:last-child{border:0}.bubble{width:40px;height:40px;border-radius:50%;background:#f3e8fb;display:grid;place-items:center;color:var(--purple);font-size:18px}.rowmain{flex:1;min-width:0}.rowmain b{display:block;font-size:14px}.rowmain small{color:var(--muted)}.money{font-size:13px;font-weight:700;white-space:nowrap}.income{color:#16834b}
+button{cursor:pointer} .edit{border:0;background:#f3e8fb;color:var(--purple);border-radius:10px;padding:9px 12px;font-weight:700}
+.notice{text-align:center;color:#6e6874;font-size:11px;font-weight:800;letter-spacing:1px;padding:20px 0 28px}
+dialog{border:0;border-radius:20px;padding:0;width:min(92%,440px);box-shadow:0 20px 70px #0004}dialog::backdrop{background:#17101c88}.modal{padding:20px}.modal h3{margin:0 0 16px}.field{display:block;margin:12px 0;font-size:13px;color:var(--muted)}input{width:100%;margin-top:6px;padding:13px;border:1px solid #ddd6e3;border-radius:10px;font-size:16px;color:var(--ink)}.toggle{display:flex;align-items:center;gap:9px;color:var(--ink)}.toggle input{width:auto}.buttons{display:flex;gap:10px;margin-top:18px}.buttons button{flex:1;padding:13px;border:0;border-radius:12px;font-weight:700}.primary{background:var(--purple);color:white}.secondary{background:#f0edf2;color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="brand">Nubank Demo</div><button class="eye" id="eye" aria-label="Ocultar valores">◉</button></div>
+ <div class="balance"><div class="small">Conta de demonstração</div><div class="amount" id="balance">R$ 2.450,75</div><div class="small">Saldo fictício • apenas para testes</div></div>
+</header>
+<main class="container">
+ <section class="actions">
+  <button class="action" onclick="addTx(true)"><span>↙</span>Receber</button>
+  <button class="action" onclick="addTx(false)"><span>↗</span>Despesa</button>
+  <button class="action" onclick="openEditor()"><span>✎</span>Editar</button>
+  <button class="action" onclick="alert('Esta demonstração não realiza operações bancárias.')"><span>▤</span>Mais</button>
+ </section>
+ <section class="card">
+  <h2>Cartão de crédito</h2>
+  <div class="split"><div><div class="muted">Fatura atual</div><div class="value" id="invoice">R$ 834,20</div></div><div style="text-align:right"><div class="muted">Limite total</div><div class="value" id="limit">R$ 5.000,00</div></div></div>
+  <hr class="line"><div class="split"><span class="muted">Próxima fatura</span><b id="next">R$ 219,90</b></div>
+ </section>
+ <section class="card">
+  <div class="split" style="align-items:center"><h2 style="margin:0">Movimentações fictícias</h2><button class="edit" onclick="addTx()">+ Adicionar</button></div>
+  <div id="transactions"></div>
+ </section>
+ <div class="notice">SIMULAÇÃO — NÃO É UM BANCO REAL</div>
+</main>
+<dialog id="editor"><div class="modal"><h3>Editar valores fictícios</h3>
+ <label class="field">Saldo (R$)<input id="eBalance" inputmode="decimal"></label>
+ <label class="field">Limite total (R$)<input id="eLimit" inputmode="decimal"></label>
+ <label class="field">Fatura atual (R$)<input id="eInvoice" inputmode="decimal"></label>
+ <label class="field">Próxima fatura (R$)<input id="eNext" inputmode="decimal"></label>
+ <div class="buttons"><button class="secondary" onclick="editor.close()">Cancelar</button><button class="primary" onclick="saveEditor()">Salvar</button></div>
+ </div></dialog>
+<dialog id="txDialog"><div class="modal"><h3>Novo lançamento fictício</h3>
+ <label class="field">Nome<input id="txTitle" placeholder="Ex.: Mercado"></label>
+ <label class="field">Descrição<input id="txDesc" placeholder="Ex.: Alimentação"></label>
+ <label class="field">Valor (R$)<input id="txAmount" inputmode="decimal" placeholder="25,90"></label>
+ <label class="toggle"><input type="checkbox" id="txIncome"> É uma entrada?</label>
+ <div class="buttons"><button class="secondary" onclick="txDialog.close()">Cancelar</button><button class="primary" onclick="saveTx()">Adicionar</button></div>
+ </div></dialog>
+<script>
+const state={balance:2450.75,limit:5000,invoice:834.20,next:219.90,tx:[
+ {title:"Mercado",desc:"Hoje • Alimentação",amount:126.40,income:false},
+ {title:"Salário",desc:"Ontem • Transferência recebida",amount:3200,income:true},
+ {title:"Streaming",desc:"23 dez • Assinatura",amount:39.90,income:false}
+]};
+let hidden=false;
+const brl=n=>Number(n).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const parse=s=>Number(String(s).replace(/\./g,'').replace(',','.'))||0;
+function display(){document.getElementById('balance').textContent=hidden?'••••••':brl(state.balance);document.getElementById('invoice').textContent=hidden?'••••••':brl(state.invoice);document.getElementById('limit').textContent=hidden?'••••••':brl(state.limit);document.getElementById('next').textContent=hidden?'••••••':brl(state.next);
+ document.getElementById('transactions').innerHTML=state.tx.map((t,i)=>`<div class="row"><div class="bubble">${t.income?'↙':'▣'}</div><div class="rowmain"><b>${escapeHtml(t.title)}</b><small>${escapeHtml(t.desc)}</small></div><div class="money ${t.income?'income':''}">${t.income?'+':'−'} ${hidden?'••••':brl(t.amount)}</div><button class="edit" aria-label="Excluir lançamento" onclick="removeTx(${i})">×</button></div>`).join('');
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+document.getElementById('eye').onclick=()=>{hidden=!hidden;display();};
+function openEditor(){eBalance.value=String(state.balance).replace('.',',');eLimit.value=String(state.limit).replace('.',',');eInvoice.value=String(state.invoice).replace('.',',');eNext.value=String(state.next).replace('.',',');editor.showModal();}
+function saveEditor(){state.balance=parse(eBalance.value);state.limit=parse(eLimit.value);state.invoice=parse(eInvoice.value);state.next=parse(eNext.value);editor.close();display();}
+function addTx(income){txIncome.checked=!!income;txTitle.value='';txDesc.value='';txAmount.value='';txDialog.showModal();}
+function saveTx(){let title=txTitle.value.trim(),amount=parse(txAmount.value);if(!title||amount<=0){alert('Informe um nome e um valor maior que zero.');return;}state.tx.unshift({title,desc:txDesc.value.trim()||'Lançamento manual',amount,income:txIncome.checked});txDialog.close();display();}
+function removeTx(i){if(confirm('Excluir este lançamento fictício?')){state.tx.splice(i,1);display();}}
+display();
+</script>
+</body></html>

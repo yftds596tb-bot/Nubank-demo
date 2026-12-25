@@ -1,0 +1,9 @@
+{
+  "name": "Nubank Demo — Simulação",
+  "short_name": "Nubank Demo",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f1f7",
+  "theme_color": "#820ad1",
+  "description": "Demonstração financeira fictícia e editável."
+}

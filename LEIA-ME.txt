@@ -1,0 +1,7 @@
+NUBANK DEMO — VERSÃO WEB
+
+Abra index.html para testar no navegador. Os dados são fictícios e não são persistidos após fechar/recarregar a página.
+
+Para instalar como PWA de verdade na tela inicial, os arquivos precisam estar publicados em um endereço HTTPS. Depois abra o endereço no Safari, toque em Compartilhar e em "Adicionar à Tela de Início".
+
+Este pacote não contém IPA. O Brasil não oferece a distribuição alternativa da Apple nos moldes da União Europeia. O app não é afiliado ao Nubank e não realiza operações bancárias.
