@@ -1,0 +1,4 @@
+SIMULADOR FINANCEIRO INDEPENDENTE
+Esta aplicação é um simulador não oficial, com dados fictícios e editáveis.
+Não representa o Nubank nem qualquer instituição financeira e não realiza operações bancárias.
+Publique os arquivos na raiz do repositório GitHub Pages.
