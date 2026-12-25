@@ -1,7 +1,19 @@
-NUBANK DEMO — VERSÃO WEB
+MEU APP FINANCEIRO — SIMULADOR PWA
 
-Abra index.html para testar no navegador. Os dados são fictícios e não são persistidos após fechar/recarregar a página.
+Esta versão apresenta uma interface escura com cabeçalho roxo, inspirada na referência visual enviada. É um simulador independente, sem vínculo com o Nubank ou qualquer instituição financeira.
 
-Para instalar como PWA de verdade na tela inicial, os arquivos precisam estar publicados em um endereço HTTPS. Depois abra o endereço no Safari, toque em Compartilhar e em "Adicionar à Tela de Início".
+ARQUIVOS
+- index.html: aplicativo e interface.
+- manifest.webmanifest: configuração de instalação PWA.
+- sw.js: cache básico para abrir o aplicativo offline depois da primeira visita.
 
-Este pacote não contém IPA. O Brasil não oferece a distribuição alternativa da Apple nos moldes da União Europeia. O app não é afiliado ao Nubank e não realiza operações bancárias.
+PUBLICAÇÃO NO GITHUB PAGES
+1. Envie os três arquivos para a raiz do repositório (substituindo index.html e manifest.webmanifest e adicionando sw.js).
+2. Mantenha GitHub Pages em Deploy from a branch / main / (root).
+3. Aguarde a publicação e abra o endereço HTTPS no Safari.
+4. No Safari, use Compartilhar > Adicionar à Tela de Início.
+
+EDIÇÃO
+Abra Menu > Editar valores e aparência. É possível alterar nome, nível, saldo, fatura, limite, crédito ilustrativo, data de fechamento, final fictício do cartão e foto. Use + Adicionar para criar lançamentos e o x ao lado de cada item para excluir.
+
+Os dados são fictícios. O app não coleta credenciais, não acessa contas e não realiza Pix, pagamentos, empréstimos ou operações bancárias. As alterações podem ser guardadas localmente neste aparelho.

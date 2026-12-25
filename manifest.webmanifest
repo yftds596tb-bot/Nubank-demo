@@ -1,9 +1,11 @@
 {
-  "name": "Nubank Demo — Simulação",
-  "short_name": "Nubank Demo",
+  "name": "Meu App Financeiro — Simulador",
+  "short_name": "Meu Financeiro",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#f4f1f7",
-  "theme_color": "#820ad1",
-  "description": "Demonstração financeira fictícia e editável."
+  "background_color": "#000000",
+  "theme_color": "#542080",
+  "description": "Simulador financeiro independente com dados fictícios e editáveis.",
+  "icons": []
 }
